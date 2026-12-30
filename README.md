@@ -1,6 +1,15 @@
-# FACET — Feature-Aware Contracted Extension for Text
+# FACET v1.1 | Python language tools
 
-**A deterministic markup language for the AI era.**
+This repository preserves the [v1.1 draft r3 grammar](./FACET_LANGUAGE_SPEC.md)
+and the [facet-lang Python package](./facet-lang/). Use it to maintain
+existing v1 documents. The examples below describe this historical dialect.
+
+**Starting a new project?** Use the [FACET standard](https://github.com/rokoss21/facet-standard)
+and the [Rust compiler quick start](https://github.com/rokoss21/facet-compiler#first-request).
+The production language is [2.1.3](https://github.com/rokoss21/facet-standard/blob/main/archive/facet-v2.1.3.md).
+The development compiler, fct 0.2.0-alpha.11, also supports the opt-in
+2.2.0-alpha.11 preview. Installing `facet-lang` does not install `facet-fct`.
+Migrate a sample first and compare the rendered requests, not just the file extension.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/rokoss21/FACET/main/assets/logo.png" alt="FACET Logo" width="100%" height="auto" style="max-width: 600px;">
@@ -9,8 +18,8 @@
   <p><em>Human-readable, machine-deterministic instructions for AI systems.</em></p>
 </div>
 
-[![spec](https://img.shields.io/badge/spec-v1.1%20\(Draft%20r3\)-4c1)](https://github.com/rokoss21/FACET/blob/main/FACET-Language-Spec-v1.1-r3.md)
-[![status](https://img.shields.io/badge/status-draft-yellow)](https://github.com/rokoss21/FACET/blob/main/FACET-Language-Spec-v1.1-r3.md)
+[![spec](https://img.shields.io/badge/spec-v1.1%20\(Draft%20r3\)-4c1)](./FACET_LANGUAGE_SPEC.md)
+[![status](https://img.shields.io/badge/status-draft-yellow)](./FACET_LANGUAGE_SPEC.md)
 [![mime](https://img.shields.io/badge/MIME-application%2Ffacet-blue)](#)
 [![ext](https://img.shields.io/badge/ext-.facet-blueviolet)](#)
 [![author](https://img.shields.io/badge/author-Emil%20Rokossovskiy-0aa)](https://github.com/rokoss21)
