@@ -1,0 +1,4 @@
+@system
+  prompt: "Answer from the catalog."
+@user
+  prompt: "{{query}}"

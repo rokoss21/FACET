@@ -169,10 +169,7 @@ class _Lexer:
             raise_f("F002", "Tabs are not allowed for indentation or spacing", self.pos())
         self.bol = False
         if self.peek() == '\n':
-            # empty line -> treat as NEWLINE only (no indent changes)
-            self.emit(TokKind.NEWLINE)
-            self.advance()
-            self.bol = True
+            # Let lex() consume the newline and restart at the next line's first space.
             return
         # indent must be multiple of 2 (skip check inside fence blocks)
         if not self.in_fence and count % 2 != 0:

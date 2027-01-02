@@ -1,6 +1,6 @@
 [project]
 name = "facet-lang"
-version = "0.0.2"
+version = "0.0.3a1"
 requires-python = ">=3.9"
 description = "FACET v1.1 (r3) parser/canonizer skeleton"
 authors = [{name="Emil Rokossovsky", email="ecsiar@gmail.com"}]

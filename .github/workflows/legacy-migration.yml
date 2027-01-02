@@ -1,0 +1,36 @@
+name: Legacy migration
+
+on:
+  push:
+    branches: [main, review/v1-migration]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.14.7"
+      - name: Install and verify the historical dialect
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install ./facet-lang pytest==9.1.1
+          .venv/bin/python -I -c 'from importlib.metadata import version; import facet_lang; assert version("facet-lang") == facet_lang.__version__'
+          cd facet-lang
+          ../.venv/bin/python -I -m pytest -W error
+      - name: Check messages and F453 against the released compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/rokoss21/facet-compiler/releases/download/v0.1.4/facet-fct-linux-x86_64.tar.gz -o compiler.tar.gz
+          echo '7d7cda806ee2e8bd73603b8412d44dcba45d1021715510b58b030746bf5139c7  compiler.tar.gz' | sha256sum -c -
+          tar xzf compiler.tar.gz facet-fct
+          ./facet-fct --version
+          .venv/bin/python -I migration/check.py ./facet-fct

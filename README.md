@@ -7,9 +7,16 @@ existing v1 documents. The examples below describe this historical dialect.
 **Starting a new project?** Use the [FACET standard](https://github.com/rokoss21/facet-standard)
 and the [Rust compiler quick start](https://github.com/rokoss21/facet-compiler#first-request).
 The production language is [2.1.3](https://github.com/rokoss21/facet-standard/blob/main/archive/facet-v2.1.3.md).
-The development compiler, fct 0.2.0-alpha.11, also supports the opt-in
-2.2.0-alpha.11 preview. Installing `facet-lang` does not install `facet-fct`.
-Migrate a sample first and compare the rendered requests, not just the file extension.
+The [v0.1.4 binary](https://github.com/rokoss21/facet-compiler/releases/tag/v0.1.4)
+and [development compiler](https://github.com/rokoss21/facet-compiler/blob/master/Cargo.toml)
+are separate from this Python package. Installing `facet-lang` does not install `facet-fct`.
+
+**Moving an existing prompt?** [Compare a v1.1 prompt with a v2.1.3 request](./migration/README.md).
+Check message order, text and invalid inputs with both compilers locally. No preview or API key is required.
+
+The migration also works with historical `facet-lang 0.0.2`. This branch's
+Python source is `0.0.3a1`, a prerelease that fixes blank lines before an
+indented field and after a fenced value. It is not a new language edition.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/rokoss21/FACET/main/assets/logo.png" alt="FACET Logo" width="100%" height="auto" style="max-width: 600px;">

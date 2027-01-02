@@ -1,0 +1,6 @@
+@vars
+  query: @input(type="string")
+@system
+  content: "Answer from the catalog."
+@user
+  content: $query

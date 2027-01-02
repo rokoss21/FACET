@@ -89,6 +89,12 @@ class Parser:
             
         return Facet(name_tok.value, attrs, body, name_tok.pos)
 
+    def _finish_indented_fence(self):
+        # Blank lines may precede the fence's dedent, which belongs to the value.
+        while self.accept(TokKind.NEWLINE):
+            pass
+        self.expect(TokKind.DEDENT, "Expected end of indented fence")
+
     def parse_block_same_level(self) -> list[Any]:
         """Parse block content at the same indentation level (no INDENT token consumed)"""
         items: list[Any] = []
@@ -134,10 +140,7 @@ class Parser:
                         # Special case: indented fence block
                         fence_val = self.parse_value()  # parse the FENCE
                         lenses = self.parse_lenses()
-                        if self.cur().kind == TokKind.NEWLINE:
-                            self.i += 1  # consume NEWLINE after fence
-                        if self.cur().kind == TokKind.DEDENT:
-                            self.i += 1  # consume DEDENT
+                        self._finish_indented_fence()
                         items.append(KV(key_tok.value, fence_val, lenses, key_tok.pos))
                         continue
                     else:
@@ -201,10 +204,7 @@ class Parser:
                         # Special case: indented fence block
                         fence_val = self.parse_value()  # parse the FENCE
                         lenses = self.parse_lenses()
-                        if self.cur().kind == TokKind.NEWLINE:
-                            self.i += 1  # consume NEWLINE after fence
-                        if self.cur().kind == TokKind.DEDENT:
-                            self.i += 1  # consume DEDENT
+                        self._finish_indented_fence()
                         items.append(KV(key_tok.value, fence_val, lenses, key_tok.pos))
                         continue
                     else:
